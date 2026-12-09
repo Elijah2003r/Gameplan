@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Game Plan">
+<meta name="theme-color" content="#F9FAFB">
+<title>December Game Plan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;background:#F9FAFB;color:#111827;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 16px 40px}
+.kick{font-size:14px;font-weight:600;color:#C2410C}
+h1{font-size:28px;margin:4px 0 14px;font-weight:800}
+.stats{display:flex;gap:10px;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB;padding:12px 0;margin-bottom:14px}
+.stat{flex:1;min-width:0}.stat b{display:block;font-size:24px;font-weight:800}.stat span{font-size:12px;color:#4B5563}
+.tabs{display:flex;background:#E5E7EB;border-radius:12px;padding:3px;margin-bottom:14px}
+.tabs button{flex:1;min-height:40px;border:none;border-radius:10px;font-size:15px;font-weight:600;background:transparent;color:#111827}
+.tabs button.on{background:#fff}
+.card{border:1.5px solid #E5E7EB;border-radius:16px;background:#fff;padding:16px;margin-bottom:14px}
+.card.today{border-color:#C2410C}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.date{font-size:19px;font-weight:700}.date em{font-style:normal;color:#C2410C;font-size:14px;margin-left:8px}
+.note{font-size:14px;color:#4B5563;margin-top:2px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#F3F4F6;color:#4B5563}
+.tag.work{background:#111827;color:#fff}.tag.travel{background:#E0F2FE;color:#0369A1}
+.workday{font-size:16px;font-weight:800;margin-top:8px}.workday span{font-weight:600;color:#4B5563;font-size:14px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 4px;background:none;border:none;border-top:1px solid #E5E7EB;text-align:left;color:#111827;font:inherit}
+.box{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid #9CA3AF;background:#fff;display:flex;align-items:center;justify-content:center}
+.on .box{background:#C2410C;border-color:#C2410C}
+.box svg{display:none}.on .box svg{display:block}
+.lbl{flex:1;min-width:0}.lbl b{display:block;font-size:16px}.lbl small{display:block;font-size:13px;color:#4B5563}
+.on .lbl b{text-decoration:line-through}
+.sec{font-size:15px;font-weight:700;margin:12px 0 4px}
+.meal{display:flex;align-items:center;gap:8px;min-height:50px;border-top:1px solid #E5E7EB}
+.meal .row{border:none;flex:1;padding:6px 0}
+.meal .when{font-size:12px;font-weight:600;color:#4B5563}.meal .when.must{color:#C2410C}
+.chg{font-size:14px;font-weight:600;color:#C2410C;background:none;border:none;min-height:44px;padding:0 4px}
+.meal input{width:100%;height:36px;font-size:16px;border:1.5px solid #C2410C;border-radius:8px;padding:0 8px}
+.water{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.water button{width:40px;height:44px;border:none;background:none;padding:0}
+.weigh{display:flex;align-items:center;gap:10px;border-top:1px solid #E5E7EB;padding-top:12px;margin-top:4px;font-size:16px;font-weight:600}
+.weigh input{width:90px;height:40px;font-size:17px;border:1.5px solid #E5E7EB;border-radius:10px;padding:0 10px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.prog{font-size:14px;font-weight:600;color:#4B5563}.prog.done{color:#15803D}
+.show{font-size:15px;font-weight:600;color:#C2410C;background:none;border:none;min-height:44px}
+.wo{background:#FFF4EC;border-radius:12px;padding:14px;margin-top:6px}
+.wo div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:15px}.wo div b{white-space:nowrap}
+.wo p{font-size:13px;color:#4B5563;margin:8px 0 0}
+.end{font-size:13px;color:#4B5563;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kick">Work hard. Enjoy the break.</div>
+  <h1>December Game Plan</h1>
+  <div class="stats" id="stats"></div>
+  <div class="tabs"><button id="tToday" class="on">Today</button><button id="tAll">All days</button></div>
+  <div id="days"></div>
+  <div class="end">Goal: 174 to 176 lbs by Jan 1. Push-ups at 4:50 PM and 7:20 AM. Your progress saves on this phone.</div>
+</div>
+<script>
+const DAYS=[
+['2026-12-08','Tue, Dec 8','Off','Prep food for Wed and Thu.'],
+['2026-12-09','Wed, Dec 9','Work','Morning lift at Crunch, then shift.','lower'],
+['2026-12-10','Thu, Dec 10','Work','Pack 2 meals. Shake when you get home.'],
+['2026-12-11','Fri, Dec 11','Work','6 AM at Crunch after your Thursday shift.','upper'],
+['2026-12-12','Sat, Dec 12','Work','Deck of cards when you get home (or Sunday).','cards'],
+['2026-12-13','Sun, Dec 13','Work','Fifth peak night. Finish the week.'],
+['2026-12-14','Mon, Dec 14','Off','Weigh in. Big grocery run and meal prep.',null,1],
+['2026-12-15','Tue, Dec 15','Off','Prep for the week. DB session if you have one.'],
+['2026-12-16','Wed, Dec 16','Work','Morning lift at Crunch, then shift.','lower'],
+['2026-12-17','Thu, Dec 17','Work','Pack 2 meals. Shake when you get home.'],
+['2026-12-18','Fri, Dec 18','Work','6 AM at Crunch after your Thursday shift.','upper'],
+['2026-12-19','Sat, Dec 19','Last shift','Last shift before break. Finish strong.'],
+['2026-12-20','Sun, Dec 20','Off','Sleep in. Full deck of cards today.','cards'],
+['2026-12-21','Mon, Dec 21','Off','Weigh in. Start shifting sleep to a day schedule.',null,1],
+['2026-12-22','Tue, Dec 22','Off','Pack protein bars or powder for the trip.'],
+['2026-12-23','Wed, Dec 23','Miami','Beach or hotel gym session.','travel'],
+['2026-12-24','Thu, Dec 24','Miami','Protein at every meal.'],
+['2026-12-25','Fri, Dec 25','Miami','Christmas. Full rest day, no guilt.'],
+['2026-12-26','Sat, Dec 26','Miami','Enjoy it. Push-ups still count.'],
+['2026-12-27','Sun, Dec 27','DR','Travel day. Eat big.'],
+['2026-12-28','Mon, Dec 28','DR','Hotel or bodyweight session.','travel'],
+['2026-12-29','Tue, Dec 29','DR','Rice, beans, chicken, plantains.'],
+['2026-12-30','Wed, Dec 30','DR','Last day in the DR.'],
+['2026-12-31','Thu, Dec 31','Recover','Travel or recover. Rest and hydrate.'],
+['2027-01-01','Fri, Jan 1','Recover','Final weigh-in. First lift of the year.','lift',1]
+].map(d=>({key:d[0],label:d[1],tag:d[2],note:d[3],wo:d[4]||null,weigh:!!d[5]}));
+const WO={
+lower:['Lower + Deadlift','Crunch, about 45 min',[['Trap-bar deadlift','4 x 5'],['Back squat','3 x 8'],['Walking lunges','3 x 10 per leg'],['Leg curl','3 x 12'],['Hanging knee raises','3 x 12']],'Heavy but clean. Leave 1 to 2 reps in the tank before your shift.'],
+upper:['Upper + Pull-ups','Crunch, about 45 min',[['Bench press','4 x 6-8'],['Pull-ups','4 x max'],['Incline DB press','3 x 10'],['Cable row','3 x 10'],['Curls + tricep pushdowns','2 x 12 each']],'Rest about 90 seconds between sets to stay in 45 minutes.'],
+cards:['Deck of cards','At home, 20 to 25 min',[['Hearts: push-ups','card value'],['Diamonds: squats','card value'],['Clubs: sit-ups or crunches','card value'],['Spades: burpees or reverse lunges','card value']],'J/Q/K = 10, Ace = 11, Joker = 1-minute plank. Half deck after a shift, full deck on Dec 20.'],
+travel:['Travel workout','Beach or hotel gym',[['Sprints','6 x 40 yd'],['Push-ups','4 x 15'],['Walking lunges','3 x 12 per leg'],['Plank','3 x 45 sec']],''],
+lift:['First lift of 2027','Crunch',[['Trap-bar deadlift','3 x 5'],['Bench press','3 x 8'],['Pull-ups','3 x max']],'']
+};
+const TASKS=[['am','50 push-ups before','4:50 PM, or morning on break'],['pm','50 push-ups after','7:20 AM, or evening on break'],['cal','Calories hit','3,200 to 3,500'],['pro','Protein hit','170 to 180 g']];
+const MEALS=[['m_bfast','Morning','Donut + coffee'],['m_parfait','Morning (must)','Fruit parfait bowl with protein'],['m_1','Meal 1','Ham + bacon lettuce sandwich with fruit'],['m_2','Meal 2','Chicken or beef with rice and veggies'],['m_shake','After shift','Protein shake']];
+const KEY='december-plan-log';
+let log={};try{log=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let view='today',editing=null,open={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(log))}catch(e){}};
+const L=k=>log[k]||(log[k]={done:{},meals:{},water:0});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tick='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function tk(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function render(){
+  const t=tk(),inR=DAYS.some(d=>d.key===t);
+  let ti=DAYS.findIndex(d=>d.key===t);if(ti<0)ti=t<DAYS[0].key?0:DAYS.length-1;
+  let pd=0,wc=0,st=0;DAYS.forEach(d=>{const l=log[d.key];if(!l)return;if(l.done.am&&l.done.pm)pd++;if(l.done.wo)wc++});
+  for(let i=ti;i>=0;i--){const l=log[DAYS[i].key];if(l&&l.done.am&&l.done.pm)st++;else if(i!==ti)break}
+  const ws=DAYS.filter(d=>d.weigh&&log[d.key]&&log[d.key].weight).map(d=>log[d.key].weight);
+  document.getElementById('stats').innerHTML=
+   `<div class="stat"><b>${st}</b><span>Day push-up streak</span></div><div class="stat"><b>${pd}/20</b><span>Push-up days</span></div><div class="stat"><b>${wc}/8</b><span>Workouts</span></div><div class="stat"><b>${ws.length?esc(ws[ws.length-1]):170}</b><span>${ws.length?'Latest lbs':'Start lbs'}</span></div>`;
+  document.getElementById('tToday').textContent=inR?'Today':'Next up';
+  document.getElementById('tToday').className=view==='today'?'on':'';document.getElementById('tAll').className=view==='all'?'on':'';
+  const list=view==='today'?[DAYS[ti]]:DAYS;
+  document.getElementById('days').innerHTML=list.map(d=>card(d,d.key===t)).join('');
+}
+function card(d,today){
+  const l=log[d.key]||{done:{},meals:{},water:0};
+  const tasks=TASKS.slice();if(d.wo)tasks.splice(2,0,['wo',WO[d.wo][0],WO[d.wo][1]]);
+  const n=tasks.filter(x=>l.done[x[0]]).length;
+  const work=d.tag==='Work'||d.tag==='Last shift',trav=d.tag==='Miami'||d.tag==='DR';
+  let h=`<div class="card${today?' today':''}"><div class="head"><div><div class="date">${d.label}${today?'<em>Today</em>':''}</div><div class="note">${d.note}</div></div><span class="tag${work?' work':trav?' travel':''}">${d.tag}</span></div>`;
+  if(work)h+=`<div class="workday">${d.tag==='Last shift'?'LAST WORK DAY':'WORK DAY'} <span>5:30 PM to 5:30 AM</span></div>`;
+  h+='<div style="margin-top:12px">'+tasks.map(x=>`<button class="row${l.done[x[0]]?' on':''}" data-d="${d.key}" data-t="${x[0]}"><span class="box">${tick}</span><span class="lbl"><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')+'</div>';
+  if(d.weigh)h+=`<label class="weigh">Weigh-in <input inputmode="decimal" data-w="${d.key}" value="${esc(l.weight||'')}" aria-label="Weight in pounds"> <span style="font-weight:400;color:#4B5563">lbs</span></label>`;
+  h+='<div class="sec">Meals</div>';
+  MEALS.forEach(m=>{const food=(l.meals&&l.meals[m[0]])||m[2],id=d.key+'|'+m[0],on=l.done[m[0]];
+    h+=`<div class="meal">`+(editing===id?`<div style="flex:1;padding:6px 0"><div class="when">${m[1]}</div><input data-m="${id}" value="${esc(food)}" aria-label="${m[1]} meal"></div><button class="chg" data-done="1">Done</button>`
+      :`<button class="row${on?' on':''}" data-d="${d.key}" data-t="${m[0]}"><span class="box">${tick}</span><span class="lbl"><span class="when${m[0]==='m_parfait'?' must':''}">${m[1]}</span><span style="display:block;font-size:15px">${esc(food)}</span></span></button><button class="chg" data-e="${id}">Change</button>`)+'</div>'});
+  const w=l.water||0;
+  h+=`<div class="sec" style="display:flex;justify-content:space-between">Water <span class="prog${w>=8?' done':''}">${w} of 8 bottles</span></div><div class="water">`;
+  for(let i=0;i<8;i++){const f=i<w;h+=`<button data-wa="${d.key}" data-n="${i+1}" aria-label="${i+1} bottles"><svg width="28" height="40" viewBox="0 0 28 40"><rect x="10" y="1" width="8" height="5" rx="1.5" fill="${f?'#0369A1':'#D1D5DB'}"/><rect x="4" y="7" width="20" height="31" rx="6" fill="${f?'#0369A1':'#fff'}" stroke="${f?'#0369A1':'#9CA3AF'}" stroke-width="2"/></svg></button>`}
+  h+='</div>';
+  h+=`<div class="foot"><span class="prog${n===tasks.length?' done':''}">${n===tasks.length?'Day complete':n+' of '+tasks.length+' done'}</span>${d.wo?`<button class="show" data-o="${d.key}">${open[d.key]?'Hide workout':'Show workout'}</button>`:''}</div>`;
+  if(d.wo&&open[d.key]){const o=WO[d.wo];h+='<div class="wo">'+o[2].map(i=>`<div><span>${i[0]}</span><b>${i[1]}</b></div>`).join('')+(o[3]?`<p>${o[3]}</p>`:'')+'</div>'}
+  return h+'</div>';
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='tToday'){view='today';editing=null;return render()}
+  if(b.id==='tAll'){view='all';editing=null;return render()}
+  if(b.dataset.t){const l=L(b.dataset.d);l.done[b.dataset.t]=!l.done[b.dataset.t];save();return render()}
+  if(b.dataset.e){editing=b.dataset.e;render();const i=document.querySelector('[data-m]');if(i){i.focus();i.select()}return}
+  if(b.dataset.done){editing=null;return render()}
+  if(b.dataset.wa){const l=L(b.dataset.wa),n=+b.dataset.n;l.water=l.water===n?n-1:n;save();return render()}
+  if(b.dataset.o){open[b.dataset.o]=!open[b.dataset.o];return render()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.w){t.value=t.value.replace(/[^0-9.]/g,'');L(t.dataset.w).weight=t.value;save()}
+  if(t.dataset.m){const [k,id]=t.dataset.m.split('|');const l=L(k);l.meals=l.meals||{};l.meals[id]=t.value;save()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.m){editing=null;render()}});
+document.addEventListener('change',e=>{if(e.target.dataset.w)render()});
+render();
+</script>
+</body>
+</html>
